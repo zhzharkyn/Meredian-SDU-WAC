@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.robot.subsystems;
 
 import static org.firstinspires.ftc.teamcode.robot.subsystems.Turret.normalizeAngle;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
@@ -13,6 +14,7 @@ import org.firstinspires.ftc.teamcode.auto.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot.utils.InputScaler;
 import org.firstinspires.ftc.teamcode.robot.utils.dair.PIDFController;
 
+@Config
 public class Drive {
     public Drive(){}
     private Follower f;

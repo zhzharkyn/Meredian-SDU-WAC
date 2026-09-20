@@ -9,6 +9,7 @@ import org.firstinspires.ftc.teamcode.robot.subsystems.Drive;
 import org.firstinspires.ftc.teamcode.robot.subsystems.Gate;
 import org.firstinspires.ftc.teamcode.robot.subsystems.Hood;
 import org.firstinspires.ftc.teamcode.robot.subsystems.Intake;
+import org.firstinspires.ftc.teamcode.robot.subsystems.PushBack;
 import org.firstinspires.ftc.teamcode.robot.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.robot.subsystems.Turret;
 
@@ -23,6 +24,7 @@ public class Robot {
         hood = new Hood();
         turret = new Turret();
         prism = new PrismLed();
+        pushback = new PushBack();
     }
 
     public static Robot getInstance() {
@@ -36,6 +38,7 @@ public class Robot {
     public final Hood hood;
     public final Turret turret;
     public final PrismLed prism;
+    public final PushBack pushback;
 
     public static Pose defaultPose = new Pose(72, 72, Math.toRadians(90));
     private static boolean isAutoBeen = false;
@@ -45,13 +48,15 @@ public class Robot {
         hood.turnOn();
         shooter.turnOn();
         turret.turnOn();
+        pushback.turnOn();
     }
 
     public void turnOff() {
-        gate.turnOn();
-        hood.turnOn();
+        gate.turnOff();
+        hood.turnOff();
         shooter.turnOff();
-        turret.turnOn();
+        turret.turnOff();
+        pushback.turnOff();
     }
 
 
@@ -67,6 +72,7 @@ public class Robot {
         hood.init(hw);
         turret.init(hw);
         prism.init(hw);
+        pushback.init(hw);
     }
 
     public void periodic() {
@@ -75,6 +81,7 @@ public class Robot {
         shooter.periodic();
         hood.periodic();
         turret.periodic();
+        pushback.periodic();
     }
 
     public void saveEnd() {
