@@ -1,0 +1,122 @@
+package org.firstinspires.ftc.teamcode.robot.subsystems;
+
+import com.pedropathing.ivy.CommandBuilder;
+import com.pedropathing.ivy.commands.Commands;
+import com.pedropathing.math.Pose;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
+
+public class Turret {
+    public Turret(){}
+    private Servo axon1,axon2;
+    public static double rpt = 3.222146;
+    public static double t = 0;
+
+    public static double offset = -0.02;
+    public static double oneServoOffset = 0;
+    public static double rAM = -0.14;
+
+    public static boolean activated = false;
+
+    public static double maxAngle = Math.toRadians(158);
+
+    public void init(HardwareMap hw) {
+        axon1 = hw.get(Servo.class, "t1");
+        axon2 = hw.get(Servo.class, "t1");
+
+        axon1.setDirection(Servo.Direction.REVERSE);
+        axon2.setDirection(Servo.Direction.REVERSE);
+    }
+
+    public void turnOff() {activated = false;}
+
+    public void turnOn() {
+        activated = true;
+    }
+
+    private void setTurretTarget(double ticks) {
+        t = ticks + 0.5 - offset;
+    }
+
+    public double getTurretTarget() {
+        return t;
+    }
+    public double getPos(){return 0;}
+
+    public void setPos(double pos){
+        axon1.setPosition(pos - oneServoOffset);
+        axon2.setPosition(pos + oneServoOffset);
+    }
+
+    public void periodic() {
+        if (activated) {
+            setPos(getTurretTarget());
+        }
+    }
+
+    public void lock(){
+        oneServoOffset = 0.035;
+    }
+
+    public void unlock(){
+        oneServoOffset = 0.00;
+    }
+
+    public void face(Pose targetPose, Pose robotPose) {
+        face(targetPose, robotPose, 0);
+    }
+
+    public void face(Pose targetPose, Pose robotPose, double angleVel) {
+        face(targetPose, robotPose, angleVel, 0);
+    }
+
+    public void face(Pose targetPose, Pose robotPose, double angleVel, double yawOffsetRadians) {
+        double y =  targetPose.y() - robotPose.y();
+
+        double x = targetPose.x() - robotPose.x();
+
+        if(Math.abs(angleVel)<2.5){
+            angleVel = 0;
+        }
+
+        double angleToTargetFromCenter = Math.atan2(y, x) + angleVel * rAM  ;
+        double robotAngleDiff = normalizeAngle(angleToTargetFromCenter - robotPose.heading() + yawOffsetRadians);
+        setYaw(robotAngleDiff);
+    }
+
+    public CommandBuilder faceCommand(Pose targetPose, Pose robotPose) {
+        return Commands.instant(() -> face(targetPose, robotPose));
+    }
+
+    public double getYaw() {
+        return normalizeAngle(getPos() * rpt);
+    }
+
+    public void setYaw(double radians) {
+        radians = normalizeAngle(radians);
+        setTurretTarget(radians/rpt);
+    }
+
+    public void addYaw(double radians) {
+        setYaw(getYaw() + radians);
+    }
+
+    public CommandBuilder set(double radians) {
+        return Commands.instant(() -> setYaw(radians));
+    }
+
+
+    public static double normalizeAngle(double angleRadians) {
+        double angle = angleRadians % (Math.PI * 2D);
+        if (angle <= -Math.PI) angle += Math.PI * 2D;
+        if (angle > Math.PI) angle -= Math.PI * 2D;
+        angle = rangeAngle(angle);
+        return angle;
+    }
+
+    public static double rangeAngle(double angleRadians){
+        if (angleRadians <= -maxAngle) angleRadians = -maxAngle;
+        if (angleRadians > maxAngle) angleRadians = maxAngle;
+        return angleRadians;
+    }
+}
