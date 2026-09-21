@@ -10,8 +10,8 @@ public class Hood {
     public Servo h;
 
     public static double t = 0;
-    public static double min = 0.05;
-    public static double max = 0.77;
+    public static double min = 0;
+    public static double max = 0.7;
 
     public static boolean activated = false;
 

@@ -11,8 +11,8 @@ public class Gate {
     public Gate(){}
     public Servo g;
 
-    public static double t = 0.5;
-    public static double open_p = 0.43, close_p = 0.25;
+    public static double t = 0.65;
+    public static double open_p = 1, close_p = 0.25;
 
     public static boolean activated = false;
     public boolean isOpen = false;
@@ -32,7 +32,7 @@ public class Gate {
     }
 
     private void setPosition(double pos){
-        g .setPosition(pos);
+        g.setPosition(pos);
     }
 
     public void open_gate(){
