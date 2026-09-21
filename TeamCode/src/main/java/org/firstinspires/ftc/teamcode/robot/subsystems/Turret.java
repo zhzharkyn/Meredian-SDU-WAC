@@ -7,6 +7,8 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.robot.utils.Lerp;
+
 @Config
 public class Turret {
     public Turret(){}
@@ -17,6 +19,8 @@ public class Turret {
     public static double offset = -0.02;
     public static double oneServoOffset = 0;
     public static double rAM = -0.14;
+    public static double currentPos = 0;
+    public static double speed = 0.01;
 
     public static boolean activated = false;
 
@@ -50,9 +54,10 @@ public class Turret {
         axon2.setPosition(pos + oneServoOffset);
     }
 
-    public void periodic() {
+    public void periodic(double deltaTime) {
+        currentPos = Lerp.moveTowards(currentPos, getTurretTarget(), speed * deltaTime);
         if (activated) {
-            setPos(getTurretTarget());
+            setPos(currentPos);
         }
     }
 

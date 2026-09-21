@@ -75,12 +75,12 @@ public class Robot {
         pushback.init(hw);
     }
 
-    public void periodic() {
+    public void periodic(double deltaTime) {
         drive.periodic();
         gate.periodic();
         shooter.periodic();
         hood.periodic();
-        turret.periodic();
+        turret.periodic(deltaTime);
         pushback.periodic();
     }
 

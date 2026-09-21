@@ -49,6 +49,6 @@ public class DennyOpMode extends OpMode {
         }
         onUpdate();
 
-        r.periodic();
+        r.periodic(deltaTime);
     }
 }
