@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.robot.subsystems.PushBack;
 
-@TeleOp(name = "Test Intake")
+@TeleOp(name = "Test pb")
 public class testPushBack extends LinearOpMode {
 
     private PushBack pb;
@@ -15,6 +15,7 @@ public class testPushBack extends LinearOpMode {
 
         pb = new PushBack();
         pb.init(hardwareMap);
+        pb.turnOn();
 
 
         waitForStart();
@@ -26,7 +27,7 @@ public class testPushBack extends LinearOpMode {
             }
 
             pb.periodic();
-
+            telemetry.addData("is open:", pb.isOpen);
             telemetry.update();
         }
     }
