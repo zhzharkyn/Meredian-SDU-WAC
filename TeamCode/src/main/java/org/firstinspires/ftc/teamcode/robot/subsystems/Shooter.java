@@ -11,7 +11,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public class Shooter {
     public Shooter(){}
     private DcMotorEx r, l;
-    public static double t = 2000;
+    public static double t = 1000;
     public static double kS = 0.07, kP = 0.005;
     public static double kV1 = 0.000294, kV2 = 0.000314;
     public static double speed1 = 1110, speed2 = 1780;

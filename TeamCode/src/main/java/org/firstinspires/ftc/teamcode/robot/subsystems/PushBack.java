@@ -12,8 +12,8 @@ public class PushBack {
 
     public Servo p1, p2;
 
-    public static double t = 0.5;
-    public static double open = 0.2, close = 0;
+    public static double t = 0.03;
+    public static double open = 0.65, close = 0.03;
 
     public static boolean activated = false;
 

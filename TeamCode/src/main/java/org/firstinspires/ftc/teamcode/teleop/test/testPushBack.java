@@ -28,6 +28,7 @@ public class testPushBack extends LinearOpMode {
 
             pb.periodic();
             telemetry.addData("is open:", pb.isOpen);
+            telemetry.addData("pos:", pb.t);
             telemetry.update();
         }
     }
