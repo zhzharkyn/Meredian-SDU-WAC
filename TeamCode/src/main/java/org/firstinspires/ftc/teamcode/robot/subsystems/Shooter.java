@@ -11,7 +11,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public class Shooter {
     public Shooter(){}
     private DcMotorEx r, l;
-    public static double t = 0;
+    public static double t = 2000;
     public static double kS = 0.07, kP = 0.005;
     public static double kV1 = 0.000294, kV2 = 0.000314;
     public static double speed1 = 1110, speed2 = 1780;
@@ -22,7 +22,7 @@ public class Shooter {
         r = hw.get(DcMotorEx.class, "s1");
         l = hw.get(DcMotorEx.class, "s2");
 
-        l.setDirection(DcMotorSimple.Direction.REVERSE);
+        r.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
     public double getTarget() {
@@ -30,7 +30,7 @@ public class Shooter {
     }
 
     public double getVelocity() {
-        return r.getVelocity();
+        return l.getVelocity();
     }
 
     public void setPower(double power){

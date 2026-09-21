@@ -4,6 +4,7 @@ import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.ivy.CommandBuilder;
 import com.pedropathing.ivy.commands.Commands;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 @Config
@@ -22,6 +23,7 @@ public class Intake {
         intake = hw.get(DcMotorEx.class, "i");
         transfer = hw.get(DcMotorEx.class, "tr");
 
+        transfer.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
     public void turnOff() {
