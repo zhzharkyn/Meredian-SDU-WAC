@@ -9,13 +9,14 @@ public class Hood {
     public Hood(){}
     public Servo h;
 
-    public static double t = 0.5;
+    public static double t = 0;
     public static double min = 0.05;
     public static double max = 0.77;
 
     public static boolean activated = false;
 
     public void init(HardwareMap hw) {
+
         h = hw.get(Servo.class, "h");
     }
 

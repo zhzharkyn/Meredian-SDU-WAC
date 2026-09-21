@@ -13,7 +13,7 @@ public class testDrive extends LinearOpMode {
 
     private PushBack pb;
     private Intake intake;
-
+    private Drive drive;
     private Shooter shooter;
 
     @Override
@@ -27,10 +27,16 @@ public class testDrive extends LinearOpMode {
 
         shooter = new Shooter();
         shooter.init(hardwareMap);
+        shooter.turnOn();
+
+        drive = new Drive();
+        drive.init(hardwareMap);
 
         waitForStart();
 
         while (opModeIsActive()) {
+
+            drive.drive(gamepad1);
 
             if (gamepad1.right_bumper) {
                 intake.speedIn();
@@ -53,6 +59,8 @@ public class testDrive extends LinearOpMode {
                 pb.toggle_pb();
             }
 
+            drive.periodic();
+            shooter.periodic();
             pb.periodic();
             telemetry.addData("is open:", pb.isOpen);
             telemetry.addData("pos:", pb.t);
