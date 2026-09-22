@@ -12,7 +12,8 @@ public class SoloTeleOp extends DennyOpMode {
 
     @Override
     public void onInit(){
-
+        telemetry.addData("Denny:", "gay");
+        telemetry.addData("Zharkyn:", "gay");
     }
     @Override
     public void onStart(){
