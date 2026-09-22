@@ -3,14 +3,15 @@ package org.firstinspires.ftc.teamcode.teleop.test;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.robot.subsystems.Hood;
 import org.firstinspires.ftc.teamcode.robot.subsystems.PushBack;
 import org.firstinspires.ftc.teamcode.robot.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.robot.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.robot.subsystems.Drive;
-
+import org.firstinspires.ftc.teamcode.robot.subsystems.Gate;
 @TeleOp(name = "Test drive")
 public class testDrive extends LinearOpMode {
-
+    private Gate g;
     private PushBack pb;
     private Intake intake;
     private Drive drive;
@@ -31,27 +32,38 @@ public class testDrive extends LinearOpMode {
 
         drive = new Drive();
         drive.init(hardwareMap);
+        drive.startDrive();
+        drive.setRoboCentric();
+
+        g = new Gate();
+        g.init(hardwareMap);
+        g.turnOn();
 
         waitForStart();
 
         while (opModeIsActive()) {
 
-            drive.drive(gamepad1);
+            drive.drive(gamepad1, false, false);
 
             if (gamepad1.right_bumper) {
                 intake.speedIn();
+                g.close_gate();
             }
             else if (gamepad1.left_bumper) {
                 intake.speedOnlyTransfer();
+                g.open_gate();
             }
             else if (gamepad1.left_trigger > 0) {
                 intake.speedTransfer();
+                g.open_gate();
             }
             else if (gamepad1.right_trigger > 0) {
                 intake.speedOut();
+                g.close_gate();
             }
             else {
                 intake.speedOff();
+                g.close_gate();
             }
 
 
@@ -59,6 +71,7 @@ public class testDrive extends LinearOpMode {
                 pb.toggle_pb();
             }
 
+            g.periodic();
             drive.periodic();
             shooter.periodic();
             pb.periodic();

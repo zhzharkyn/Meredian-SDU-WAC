@@ -11,8 +11,8 @@ public class Gate {
     public Gate(){}
     public Servo g;
 
-    public static double t = 0.65;
-    public static double open_p = 1, close_p = 0.25;
+    public static double t = 1;
+    public static double open_p = 1, close_p = 0.65;
 
     public static boolean activated = false;
     public boolean isOpen = false;
