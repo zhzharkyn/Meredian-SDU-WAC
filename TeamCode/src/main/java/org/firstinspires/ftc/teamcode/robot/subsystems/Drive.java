@@ -116,8 +116,11 @@ public class Drive {
     public void setFieldCentric(){
         field = true;
     }
-    public void cornerReset() {
-        f.setPose(new Pose(5.14, 8.6, Math.toRadians(0)));
+    public void autoResetFr() {
+        f.setPose(new Pose(100.43739, 132.88479, -90));
+    }
+    public double getAngularVelocity(){
+        return f.velocity().omega;
     }
 
     public Pose getPose() {

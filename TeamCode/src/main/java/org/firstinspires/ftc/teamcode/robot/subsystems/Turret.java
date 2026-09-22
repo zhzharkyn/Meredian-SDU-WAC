@@ -7,6 +7,7 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.robot.utils.DennyPoses;
 import org.firstinspires.ftc.teamcode.robot.utils.Lerp;
 
 @Config
@@ -27,7 +28,7 @@ public class Turret {
 
     public static boolean activated = false;
 
-    public static double maxAngle = Math.toRadians(180);
+    public static double maxAngle = Math.toRadians(170);
 
     public void init(HardwareMap hw) {
         axon1 = hw.get(Servo.class, "t1");
@@ -94,6 +95,11 @@ public class Turret {
         double angleToTargetFromCenter = Math.atan2(y, x) + angleVel * rAM  ;
         double robotAngleDiff = normalizeAngle(angleToTargetFromCenter - robotPose.heading() + yawOffsetRadians);
         setYaw(robotAngleDiff);
+    }
+
+    public void hiveFace(Pose robotPose,double angleVel){
+        Pose target = robotPose.x()>72? DennyPoses.upHivePose:DennyPoses.downHivePose;
+        face(target,robotPose,angleVel);
     }
 
     public CommandBuilder faceCommand(Pose targetPose, Pose robotPose) {

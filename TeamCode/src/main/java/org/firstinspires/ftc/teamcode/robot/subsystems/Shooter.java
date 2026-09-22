@@ -30,7 +30,7 @@ public class Shooter {
     }
 
     public double getVelocity() {
-        return l.getVelocity();
+        return r.getVelocity();
     }
 
     public void setPower(double power){

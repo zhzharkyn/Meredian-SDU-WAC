@@ -9,9 +9,9 @@ public class Hood {
     public Hood(){}
     public Servo h;
 
-    public static double t = 0;
-    public static double min = 0;
-    public static double max = 0.7;
+    public static double t = 0.5;
+    public static double min = 0.35;
+    public static double max = 0.82;
 
     public static boolean activated = false;
 
