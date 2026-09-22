@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.robot.utils.Lerp;
 @Config
 public class Turret {
     public Turret(){}
-    private Servo axon1,axon2;
+    private Servo axon1, axon2;
     public static double rpt = 11.29843402597402;//13.80919714285714;//3.222146;
     public static double t = 0;
 
