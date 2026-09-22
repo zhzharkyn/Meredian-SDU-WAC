@@ -2,10 +2,11 @@ package org.firstinspires.ftc.teamcode.teleop.test;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.eventloop.opmode.Utility;
 
 import org.firstinspires.ftc.teamcode.robot.subsystems.PushBack;
 
-@TeleOp(name = "Test pb")
+@Utility(name = "Test pb")
 public class testPushBack extends LinearOpMode {
 
     private PushBack pb;

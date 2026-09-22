@@ -35,6 +35,7 @@ public class DennyOpMode extends OpMode {
     @Override
     public void start() {
         r.init(hardwareMap);
+        r.turnOn();
         deltaTimer.reset();
         onStart();
     }

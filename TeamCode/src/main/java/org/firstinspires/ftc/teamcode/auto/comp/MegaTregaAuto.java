@@ -22,11 +22,15 @@ public class MegaTregaAuto extends OpMode {
 
     @Override
     public void init() {
+        paths = new AutoPathYUI();
         r = Robot.getInstance();
         r.init(hardwareMap,paths.point1Start);
         r.turnOn();
 
         deltaTimer = new ElapsedTime();
+
+//        r.prism.setBlue();
+        r.prism.update();
 
         Scheduler.reset();
     }

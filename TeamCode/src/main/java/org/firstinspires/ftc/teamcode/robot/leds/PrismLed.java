@@ -33,9 +33,9 @@ public class PrismLed {
     public void init(HardwareMap hw){
         prism = hw.get(GoBildaPrismDriver.class,"prism");
 
-        solid.setBrightness(100);
-        pulse.setBrightness(100);
-        sineWave.setBrightness(100);
+        solid.setBrightness(0);
+        pulse.setBrightness(0);
+        sineWave.setBrightness(0);
 
         snakes.setColors(new Color( 240, 0, 100));
         snakes.setBrightness(100);
@@ -60,7 +60,7 @@ public class PrismLed {
     }
 
     public void update(){
-        prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0, snakes);
+        prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0, rainbow);
         if(isAnim) {
             prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_1, pulse);
             prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_2, sineWave);
@@ -116,6 +116,20 @@ public class PrismLed {
 
     public void setBlue(){
         pulse.setIndexes(0,35);
+        solid.setPrimaryColor(0,0,200);
+
+        sineWave.setDirection(Direction.Forward);
+        sineWave.setPeriod(0);
+        sineWave.setPrimaryColor(0,0,0);
+        sineWave.setSpeed(0);
+
+        pulse.setPrimaryColor(0,0,0);
+        pulse.setPeriod(0);
+
+        update();
+    }
+
+    public void setAlikhMode(){
         solid.setPrimaryColor(0,0,200);
 
         sineWave.setDirection(Direction.Forward);

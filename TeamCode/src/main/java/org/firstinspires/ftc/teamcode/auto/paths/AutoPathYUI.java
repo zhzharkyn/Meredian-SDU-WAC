@@ -8,6 +8,7 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 
 public class AutoPathYUI {
+    public AutoPathYUI(){}
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     public final Pose point1Start = poseFactory.of(87.6986, 132.8337, -90);

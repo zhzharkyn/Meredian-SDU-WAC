@@ -18,7 +18,7 @@ import org.firstinspires.ftc.teamcode.robot.utils.dair.PIDFController;
 public class Drive {
     public Drive(){}
     private Follower f;
-    private boolean hold = false, field = true, holdAngle = false;
+    private boolean hold = false, field = false, holdAngle = false;
     public static double absoluteSlowValue = 1;
     public static double firstSlowValue = 0.5;
     public static double secondSlowValue = 0.1;
@@ -69,7 +69,7 @@ public class Drive {
     public void drive(Gamepad g, boolean isSlow, boolean isSlow2) {
         if (!hold) {
             double heading_power = -InputScaler.scaleInputHigh(g.right_stick_x) * absoluteSlowValue;
-            double forward_power = InputScaler.scaleInputHigh(g.left_stick_y)* absoluteSlowValue;
+            double forward_power = -InputScaler.scaleInputHigh(g.left_stick_y)* absoluteSlowValue;
             double strafe_power = -InputScaler.scaleInputHigh(g.left_stick_x)* absoluteSlowValue;
 
             if(isSlow){
@@ -94,9 +94,9 @@ public class Drive {
 
             if (field) {
                 DrivePowers powers = ManualDrive.fieldCentric(
-                        -g.left_stick_y,
-                        g.left_stick_x,
-                        g.right_stick_x,
+                        forward_power,
+                        strafe_power,
+                        heading_power,
                         f.pose().heading()
                 );
 
@@ -112,6 +112,9 @@ public class Drive {
     }
     public void setRoboCentric(){
         field = false;
+    }
+    public void setFieldCentric(){
+        field = true;
     }
     public void cornerReset() {
         f.setPose(new Pose(5.14, 8.6, Math.toRadians(0)));

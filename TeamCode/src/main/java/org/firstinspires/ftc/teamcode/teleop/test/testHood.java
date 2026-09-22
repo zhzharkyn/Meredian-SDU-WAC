@@ -4,11 +4,12 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.eventloop.opmode.Utility;
 
 
 import org.firstinspires.ftc.teamcode.robot.subsystems.Hood;
 
-@TeleOp(name = "Test Hood")
+@Utility(name = "Test Hood")
 public class testHood extends LinearOpMode {
 
     private Hood h;

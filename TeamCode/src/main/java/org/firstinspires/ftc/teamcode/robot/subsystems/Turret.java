@@ -13,22 +13,25 @@ import org.firstinspires.ftc.teamcode.robot.utils.Lerp;
 public class Turret {
     public Turret(){}
     private Servo axon1,axon2;
-    public static double rpt = 3.222146;
+    public static double rpt = 11.29843402597402;//13.80919714285714;//3.222146;
     public static double t = 0;
 
-    public static double offset = -0.02;
+    public static double offset = 0.015;
     public static double oneServoOffset = 0;
     public static double rAM = -0.14;
     public static double currentPos = 0;
     public static double speed = 0.01;
+    public static double min = 0.2;
+    public static double max = 0.8;
+
 
     public static boolean activated = false;
 
-    public static double maxAngle = Math.toRadians(158);
+    public static double maxAngle = Math.toRadians(180);
 
     public void init(HardwareMap hw) {
         axon1 = hw.get(Servo.class, "t1");
-        axon2 = hw.get(Servo.class, "t1");
+        axon2 = hw.get(Servo.class, "t2");
 
         axon1.setDirection(Servo.Direction.REVERSE);
         axon2.setDirection(Servo.Direction.REVERSE);
@@ -50,12 +53,14 @@ public class Turret {
     public double getPos(){return 0;}
 
     public void setPos(double pos){
+        pos = rangeAny(pos,min,max);
         axon1.setPosition(pos - oneServoOffset);
         axon2.setPosition(pos + oneServoOffset);
     }
 
     public void periodic(double deltaTime) {
-        currentPos = Lerp.moveTowards(currentPos, getTurretTarget(), speed * deltaTime);
+        currentPos = t;
+//        currentPos = Lerp.moveTowards(currentPos, getTurretTarget(), speed * deltaTime);
         if (activated) {
             setPos(currentPos);
         }
@@ -101,6 +106,8 @@ public class Turret {
 
     public void setYaw(double radians) {
         radians = normalizeAngle(radians);
+        double diff = 0.5 - min;
+        double ticks = radians/maxAngle * diff;
         setTurretTarget(radians/rpt);
     }
 
@@ -125,5 +132,10 @@ public class Turret {
         if (angleRadians <= -maxAngle) angleRadians = -maxAngle;
         if (angleRadians > maxAngle) angleRadians = maxAngle;
         return angleRadians;
+    }
+    public static double rangeAny(double value, double min, double max){
+        if (value <= min) value = min;
+        if (value > max) value = max;
+        return value;
     }
 }

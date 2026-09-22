@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.teleop.test;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.eventloop.opmode.Utility;
 
 import org.firstinspires.ftc.teamcode.robot.subsystems.Hood;
 import org.firstinspires.ftc.teamcode.robot.subsystems.PushBack;
@@ -9,7 +10,7 @@ import org.firstinspires.ftc.teamcode.robot.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.robot.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.robot.subsystems.Drive;
 import org.firstinspires.ftc.teamcode.robot.subsystems.Gate;
-@TeleOp(name = "Test drive")
+@Utility(name = "Test drive")
 public class testDrive extends LinearOpMode {
     private Gate g;
     private PushBack pb;
@@ -51,7 +52,7 @@ public class testDrive extends LinearOpMode {
             }
             else if (gamepad1.left_bumper) {
                 intake.speedOnlyTransfer();
-                g.open_gate();
+                g.close_gate();
             }
             else if (gamepad1.left_trigger > 0) {
                 intake.speedTransfer();
