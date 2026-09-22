@@ -1,5 +1,9 @@
 package org.firstinspires.ftc.teamcode.robot;
 
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+
+import com.pedropathing.ivy.Command;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
@@ -40,7 +44,7 @@ public class Robot {
     public final PrismLed prism;
     public final PushBack pushback;
 
-    public static Pose defaultPose = new Pose(72, 72, Math.toRadians(90));
+    public static Pose defaultPose = new Pose(0, 0, Math.toRadians(90));
     private static boolean isAutoBeen = false;
 
     public void turnOn() {
@@ -98,5 +102,17 @@ public class Robot {
 
     public boolean isAutoBeen() {
         return isAutoBeen;
+    }
+
+    public Command shootCommand() {
+        return sequential(
+                waitMs(400),
+                gate.open(),
+                intake.transfer(),
+                waitMs(400),
+                intake.off(),
+                gate.close()
+        );
+
     }
 }

@@ -11,14 +11,14 @@ public class AutoPathYUI {
     public AutoPathYUI(){}
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    public final Pose point1Start = poseFactory.of(87.6986, 132.8337, -90);
-    public final Pose point1 = poseFactory.of(127.3314, 94.2748, 0);
-    public final Pose point2 = poseFactory.of(122.0583, 94.1374, 1.4928);
-    public final Pose point3 = poseFactory.of(85.2546, 29.4128, 32.5955);
+//    public final Pose point1Start = poseFactory.of(87.6986, 132.8337, -90);\
+    public final Pose point1Start = poseFactory.of(100.43739, 132.88479, -90);
+    public final Pose point1 = poseFactory.of(122.3314, 94.2748, 0);
+    public final Pose point2 = poseFactory.of(115.0583, 94.1374, 1.4928);
+    public final Pose point3 = poseFactory.of(85.2546, 40.4128, 32.5955);
     public final Pose point3Control1 = poseFactory.of(120.6391, 51.8303, 0);
-    public final Pose point4Start = poseFactory.of(85.2546, 29.4128, 0);
-    public final Pose point4 = poseFactory.of(94.1952, 14.3025, -90);
-    public final Pose point5 = poseFactory.of(126.8551, 30.2818, 176.5297);
+    public final Pose point4 = poseFactory.of(94.1952, 20.3025, -90);
+    public final Pose point5 = poseFactory.of(130.8551, 30.2818, 176.5297);
     public final Pose point5Control1 = poseFactory.of(102.3782, 31.8568, 0);
 
     public Path path1() {
@@ -34,7 +34,7 @@ public class AutoPathYUI {
     }
 
     public Path path4() {
-        return line(point4Start, point4).linear(point4Start, point4);
+        return line(point3, point4).linear(point3, point4);
     }
 
     public Path path5() {
