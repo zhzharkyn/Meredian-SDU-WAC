@@ -60,7 +60,7 @@ public class PrismLed {
     }
 
     public void update(){
-        prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0, rainbow);
+        prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0, snakes);
         if(isAnim) {
             prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_1, pulse);
             prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_2, sineWave);

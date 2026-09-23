@@ -117,7 +117,10 @@ public class Drive {
         field = true;
     }
     public void autoResetFr() {
-        f.setPose(new Pose(100.43739, 132.88479, -90));
+        f.setPose(new Pose(100.43739, 132.88479, -Math.PI/2));
+    }
+    public void cornerReset() {
+        f.setPose(new Pose(144.00, 131.490, Math.PI));
     }
     public double getAngularVelocity(){
         return f.velocity().omega;

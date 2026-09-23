@@ -44,7 +44,7 @@ public class Robot {
     public final PrismLed prism;
     public final PushBack pushback;
 
-    public static Pose defaultPose = new Pose(0, 0, Math.toRadians(90));
+    public static Pose defaultPose = new Pose(72, 72, Math.toRadians(90));
     private static boolean isAutoBeen = false;
 
     public void turnOn() {

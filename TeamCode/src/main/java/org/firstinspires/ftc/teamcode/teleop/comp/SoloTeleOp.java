@@ -5,6 +5,8 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.robot.utils.DennyLUT;
+import org.firstinspires.ftc.teamcode.robot.utils.DennyPoses;
 import org.firstinspires.ftc.teamcode.teleop.DennyOpMode;
 import org.psilynx.psikit.core.Logger;
 import org.psilynx.psikit.core.wpi.math.Pose2d;
@@ -15,51 +17,82 @@ import org.psilynx.psikit.ftc.autolog.PsiKitAutoLog;
 @PsiKitAutoLog
 public class SoloTeleOp extends DennyOpMode {
 
-    boolean holdTurret = false;
+    boolean holdTurret = true;
+    ElapsedTime gating;
+    public static double gate_time = 300;
+    public static boolean isGate = false;
 
-    private ElapsedTime gateTimer = new ElapsedTime();
-    private boolean gateOpened = false;
+
     @Override
     public void onInit(){
         Logger.recordMetadata("Robot", "MyRobot");
     }
     @Override
     public void onStart(){
-        r.shooter.setShooterTarget(1200);
+        r.shooter.setShooterTarget(1160);
+        r.hood.setTarget(0.72);
         r.drive.setRoboCentric();
+
+        r.prism.setPanheya();
         r.prism.update();
+
+//        r.turret.lock();
+
+
+
+        gating = new ElapsedTime();
         Logger.start();
     }
     @Override
     public void onUpdate(){
-        r.drive.drive(gamepad1, false, false);
+        if(base.a){
+            Pose target = r.drive.getPose().y()>72? DennyPoses.robotUpShootPose:DennyPoses.robotDownShootPose;
+            r.drive.getFollower().hold(target);
+        }else
+            r.drive.drive(base, false, false);
 
-        if(gamepad1.start){
-            r.drive.autoResetFr();
+        if(base.start){
+            r.drive.cornerReset();
         }
 
-        if (gamepad1.right_bumper) {
+        Pose futurePose = DennyPoses.getFuturePose(r.drive);
+        Pose target = futurePose.y()>72? DennyPoses.upHivePose:DennyPoses.downHivePose;
+
+        double dis = DennyPoses.getGoalDis(futurePose,target);
+        r.shooter.setDis(dis);
+        r.hood.setDis(dis);
+
+
+        isGate = false;
+        if (base.right_bumper) {
             r.intake.speedIn();
-            r.gate.open_gate();
+            r.gate.close_gate();
         }
-        else if (gamepad1.left_bumper) {
+        else if (base.left_bumper) {
             r.intake.speedOnlyTransfer();
-            r.gate.open_gate();
+            r.gate.close_gate();
         }
-        else if (gamepad1.left_trigger > 0) {
+        else if (base.left_trigger > 0) {
+            if(gating.milliseconds() > gate_time){
+                r.intake.speedTransfer();
+            }
             r.gate.open_gate();
-            r.intake.speedTransfer();
+            isGate = true;
         }
-        else if (gamepad1.right_trigger > 0) {
+        else if (base.right_trigger > 0) {
             r.intake.speedOut();
-            r.gate.open_gate();
+            r.gate.close_gate();
         }
         else {
             r.intake.speedOff();
-            r.gate.open_gate();
+            r.gate.close_gate();
         }
 
-        if (gamepad1.aWasPressed()) {
+        if(!isGate){
+            gating.reset();
+        }
+
+        if (base.xWasPressed()) {
             r.pushback.toggle_pb();
         }
 
@@ -76,6 +109,9 @@ public class SoloTeleOp extends DennyOpMode {
 
 
 
+
+
+
         Pose pose = r.drive.getPose();
 
         Pose2d poseA = new Pose2d(pose.x(), pose.y(), new Rotation2d(pose.heading()));
@@ -83,6 +119,8 @@ public class SoloTeleOp extends DennyOpMode {
 
         mtelemetry.addData("s vel",r.shooter.getVelocity());
         mtelemetry.addData("s target vel",r.shooter.getTarget());
+        mtelemetry.addData("Pose",pose);
+        mtelemetry.addData("Distance",dis);
         mtelemetry.update();
     }
 }

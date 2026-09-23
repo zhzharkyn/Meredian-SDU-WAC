@@ -98,7 +98,7 @@ public class Turret {
     }
 
     public void hiveFace(Pose robotPose,double angleVel){
-        Pose target = robotPose.x()>72? DennyPoses.upHivePose:DennyPoses.downHivePose;
+        Pose target = robotPose.y()>72? DennyPoses.upHivePose:DennyPoses.downHivePose;
         face(target,robotPose,angleVel);
     }
 
