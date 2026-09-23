@@ -15,7 +15,7 @@ public class Intake {
 
     public double in_power = 1;
     public double out_power = -1;
-    public double transfer_power = 1;
+    public double transfer_power = 0.8;
     public double off_power = 0;
 
     public static boolean activated = true;

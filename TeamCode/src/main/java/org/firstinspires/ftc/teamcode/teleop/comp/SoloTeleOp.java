@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.teleop.comp;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.teleop.DennyOpMode;
 import org.psilynx.psikit.core.Logger;
@@ -15,6 +16,9 @@ import org.psilynx.psikit.ftc.autolog.PsiKitAutoLog;
 public class SoloTeleOp extends DennyOpMode {
 
     boolean holdTurret = false;
+
+    private ElapsedTime gateTimer = new ElapsedTime();
+    private boolean gateOpened = false;
     @Override
     public void onInit(){
         Logger.recordMetadata("Robot", "MyRobot");
@@ -36,11 +40,11 @@ public class SoloTeleOp extends DennyOpMode {
 
         if (gamepad1.right_bumper) {
             r.intake.speedIn();
-            r.gate.close_gate();
+            r.gate.open_gate();
         }
         else if (gamepad1.left_bumper) {
             r.intake.speedOnlyTransfer();
-            r.gate.close_gate();
+            r.gate.open_gate();
         }
         else if (gamepad1.left_trigger > 0) {
             r.gate.open_gate();
@@ -48,11 +52,11 @@ public class SoloTeleOp extends DennyOpMode {
         }
         else if (gamepad1.right_trigger > 0) {
             r.intake.speedOut();
-            r.gate.close_gate();
+            r.gate.open_gate();
         }
         else {
             r.intake.speedOff();
-            r.gate.close_gate();
+            r.gate.open_gate();
         }
 
         if (gamepad1.aWasPressed()) {
@@ -68,6 +72,8 @@ public class SoloTeleOp extends DennyOpMode {
         }else {
             r.turret.hiveFace(r.drive.getPose(), r.drive.getAngularVelocity());
         }
+
+
 
 
         Pose pose = r.drive.getPose();
