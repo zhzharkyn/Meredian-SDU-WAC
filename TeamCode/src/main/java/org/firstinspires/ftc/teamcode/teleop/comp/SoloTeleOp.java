@@ -36,7 +36,7 @@ public class SoloTeleOp extends DennyOpMode {
         r.prism.setPanheya();
         r.prism.update();
 
-//        r.turret.lock();
+        r.turret.unlock();
 
 
 

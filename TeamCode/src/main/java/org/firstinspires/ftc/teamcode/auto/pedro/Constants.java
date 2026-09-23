@@ -63,6 +63,8 @@ public class Constants {
                 c.maxAchievableStrafeVelocity.set(69.74296134901856);
                 c.naturalForwardDeceleration.set(38.41709860504455);
                 c.naturalStrafeDeceleration.set(62.70667715681887);
+
+//                c.headingDriveRatio.set(0.5);
             }
     );
     public static Follower create(HardwareMap h) {

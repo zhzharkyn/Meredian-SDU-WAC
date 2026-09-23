@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.auto.comp;
 
 
+import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
@@ -14,6 +15,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.auto.paths.AutoPathYUI;
 import org.firstinspires.ftc.teamcode.robot.Robot;
+import org.firstinspires.ftc.teamcode.robot.utils.DennyPoses;
 import org.psilynx.psikit.core.Logger;
 import org.psilynx.psikit.core.wpi.math.Pose2d;
 import org.psilynx.psikit.core.wpi.math.Rotation2d;
@@ -49,20 +51,24 @@ public class MegaTregaAuto extends OpMode {
         Follower f = r.drive.getFollower();
         Scheduler.schedule(
                 sequential(
+
+
                         waitMs(700),
                         r.shootCommand(),
                         r.pushback.open(),
                         r.intake.in(),
 
                         follow(f, paths.path1()),
-                        waitMs(3600),
+                        waitMs(2000),
 
                         follow(f, paths.path2()),
                         follow(f, paths.path3()),
                         r.shootCommand(),
 
                         follow(f, paths.path4()),
-                        waitMs(3600),
+                        r.intake.in(),
+                        waitMs(2000),
+                        follow(f, paths.path4_1()),
                         r.shootCommand(),
 
                         follow(f, paths.path5())
@@ -79,6 +85,14 @@ public class MegaTregaAuto extends OpMode {
         Logger.recordOutput("MyPose", poseA);
 
         r.turret.hiveFace(r.drive.getPose(), r.drive.getAngularVelocity());
+
+//        Pose futurePose = DennyPoses.getFuturePose(r.drive);
+        Pose futurePose = r.drive.getPose();
+        Pose target = futurePose.y()>72? DennyPoses.upHivePose:DennyPoses.downHivePose;
+
+        double dis = DennyPoses.getGoalDis(futurePose,target);
+        r.shooter.setDis(dis);
+        r.hood.setDis(dis);
 
         r.saveEnd();
         r.periodic(deltaTime);
