@@ -143,9 +143,7 @@ public class Drive {
                     f.hold(f.pose().withHeading(angle));
                     f.algorithm().reset();
                 })
-                .setDone(() -> {
-                    return Math.abs(Angle.error(f.pose().heading(), angle)) < headingTolerance;
-                })
+                .setDone(() -> Math.abs(Angle.error(f.pose().heading(), angle)) < headingTolerance)
                 .requiring(f);
     }
     public CommandBuilder turnCommand(double angle){
