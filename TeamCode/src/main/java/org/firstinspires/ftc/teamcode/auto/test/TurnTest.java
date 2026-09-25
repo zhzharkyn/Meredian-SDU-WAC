@@ -1,9 +1,7 @@
 package org.firstinspires.ftc.teamcode.auto.test;
 
 import static com.pedropathing.ivy.commands.Commands.instant;
-import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.sequential;
-import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Scheduler;
@@ -47,7 +45,7 @@ public class TurnTest extends OpMode {
         Follower f = r.drive.getFollower();
         Scheduler.schedule(
                 sequential(
-                    r.drive.turnCommand(Math.toRadians(90)),
+                    r.drive.turnToCommand(Math.toRadians(90)),
                         instant(this::stop)
                 )
         );

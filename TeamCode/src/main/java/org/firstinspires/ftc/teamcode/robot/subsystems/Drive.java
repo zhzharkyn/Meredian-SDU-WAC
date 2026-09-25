@@ -137,7 +137,7 @@ public class Drive {
     }
     public Follower getFollower() { return f;}
 
-    public CommandBuilder turnCommand(double angle, double headingTolerance){
+    public CommandBuilder turnToCommand(double angle, double headingTolerance){
         return Command.build()
                 .setStart(() -> {
                     f.hold(f.pose().withHeading(angle));
@@ -146,7 +146,7 @@ public class Drive {
                 .setDone(() -> Math.abs(Angle.error(f.pose().heading(), angle)) < headingTolerance)
                 .requiring(f);
     }
-    public CommandBuilder turnCommand(double angle){
-        return turnCommand(angle, 0.01);
+    public CommandBuilder turnToCommand(double angle){
+        return turnToCommand(angle, 0.02);
     }
 }
