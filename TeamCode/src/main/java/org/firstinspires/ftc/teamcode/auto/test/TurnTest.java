@@ -47,7 +47,7 @@ public class TurnTest extends OpMode {
         Follower f = r.drive.getFollower();
         Scheduler.schedule(
                 sequential(
-                    r.drive.turnCommand(90),
+                    r.drive.turnCommand(Math.toRadians(90)),
                         instant(this::stop)
                 )
         );
