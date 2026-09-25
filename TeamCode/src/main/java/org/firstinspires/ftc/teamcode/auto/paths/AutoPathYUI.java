@@ -13,14 +13,14 @@ public class AutoPathYUI {
 
 //    public final Pose point1Start = poseFactory.of(87.6986, 132.8337, -90);\
     public final Pose point1Start = poseFactory.of(100.43739, 132.88479, -90);
-    public final Pose point1 = poseFactory.of(129, 92, 0);
+    public final Pose point1 = poseFactory.of(128.5, 92, 0);
     public final Pose point2 = poseFactory.of(115.0583, 92, 1.4928);
-    public final Pose point3 = poseFactory.of(95.2546, 27.4128, 32.5955);
+    public final Pose point3 = poseFactory.of(90.2546, 19.4128, 32.5955);
     public final Pose point3Control1 = poseFactory.of(124.6391, 51.8303, 0);
-    public final Pose point4 = poseFactory.of(110.1952, 15.3025, -90);
-    public final Pose point4_1 = poseFactory.of(135, 20, -170);
-    public final Pose point5 = poseFactory.of(135.8551, 30.2818, 176.5297);
-    public final Pose point5Control1 = poseFactory.of(112.3782, 31.8568, 0);
+    public final Pose point4 = poseFactory.of(112.1952, 15.7025, -93);
+    public final Pose point4_1 = poseFactory.of(112, 20, -170);
+    public final Pose point5 = poseFactory.of(135.8551, 19.2818, 176.5297);
+    public final Pose point5Control1 = poseFactory.of(112.3782, 35.8568, 0);
 
     public Path path1() {
         return line(point1Start, point1).linear(point1Start, point1);

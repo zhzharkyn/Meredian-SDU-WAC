@@ -49,7 +49,7 @@ public class DennyBetaAuto extends OpMode {
                 sequential(
 
 
-                        waitMs(700),
+                        waitMs(1000),
                         r.shootCommand(),
                         r.pushback.open(),
                         r.intake.in(),
@@ -61,7 +61,7 @@ public class DennyBetaAuto extends OpMode {
                         follow(f, paths.path3()),
                         r.shootCommand(),
 
-                        r.drive.turnToCommand(Math.toRadians(-90)),
+                        r.drive.turnToCommand(Math.toRadians(-65)),
 
                         follow(f, paths.path4()),
                         r.intake.in(),

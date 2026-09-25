@@ -125,6 +125,9 @@ public class Drive {
     public void cornerReset() {
         f.setPose(new Pose(144.00, 131.490, Math.PI));
     }
+    public void sigmaReset() {
+        f.setPose(new Pose(144.8, 82.5100, Math.PI));
+    }
     public double getAngularVelocity(){
         return f.velocity().omega;
     }

@@ -55,6 +55,10 @@ public class SoloTeleOp extends DennyOpMode {
             r.drive.cornerReset();
         }
 
+        if(base.dpad_up) {
+            r.drive.sigmaReset();
+        }
+
         Pose futurePose = DennyPoses.getFuturePose(r.drive);
         Pose target = futurePose.y()>72? DennyPoses.upHivePose:DennyPoses.downHivePose;
 
