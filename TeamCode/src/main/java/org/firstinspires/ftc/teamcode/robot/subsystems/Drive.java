@@ -6,7 +6,10 @@ import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.CommandBuilder;
 import com.pedropathing.math.Pose;
+import com.pedropathing.utils.Angle;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
@@ -133,4 +136,19 @@ public class Drive {
         return f.completion();
     }
     public Follower getFollower() { return f;}
+
+    public CommandBuilder turnCommand(double angle, double headingTolerance){
+        return Command.build()
+                .setStart(() -> {
+                    f.hold(f.pose().withHeading(angle));
+                    f.algorithm().reset();
+                })
+                .setDone(() -> {
+                    return Math.abs(Angle.error(f.pose().heading(), angle)) < headingTolerance;
+                })
+                .requiring(f);
+    }
+    public CommandBuilder turnCommand(double angle){
+        return turnCommand(angle, 0.01);
+    }
 }
