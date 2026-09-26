@@ -51,11 +51,11 @@ public class SoloTeleOp extends DennyOpMode {
         }else
             r.drive.drive(base, false, false);
 
-        if(base.start){
+        if(base.dpad_up){
             r.drive.cornerReset();
         }
 
-        if(base.dpad_up) {
+        if(base.start) {
             r.drive.sigmaReset();
         }
 

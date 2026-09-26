@@ -71,7 +71,7 @@ public class Drive {
     public void drive(Gamepad g) {drive(g,false,false);}
     public void drive(Gamepad g, boolean isSlow, boolean isSlow2) {
         if (!hold) {
-            double heading_power = -InputScaler.scaleInputHigh(g.right_stick_x) * absoluteSlowValue;
+            double heading_power = -InputScaler.scaleInputHigh(g.right_stick_x) * absoluteSlowValue * 0.75;
             double forward_power = -InputScaler.scaleInputHigh(g.left_stick_y)* absoluteSlowValue;
             double strafe_power = -InputScaler.scaleInputHigh(g.left_stick_x)* absoluteSlowValue;
 

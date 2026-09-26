@@ -19,7 +19,7 @@ import org.psilynx.psikit.core.wpi.math.Pose2d;
 import org.psilynx.psikit.core.wpi.math.Rotation2d;
 
 
-@Autonomous(name = "auto beta test", group = "Alpha")
+@Autonomous(name = "AUTO_FINAL", group = "Alpha")
 public class DennyBetaAuto extends OpMode {
     protected ElapsedTime deltaTimer;
     protected double deltaTime;
@@ -66,6 +66,7 @@ public class DennyBetaAuto extends OpMode {
                         r.intake.in(),
                         waitMs(2000),
                         follow(f, paths.path4_1()),
+                        waitMs(500),
                         r.shootCommand(),
 
                         follow(f, paths.path5())

@@ -17,6 +17,8 @@ public class PushBack {
 
     public static boolean activated = false;
 
+    public static boolean isManual = false;
+
     public static boolean isOpen = false;
 
 
@@ -37,6 +39,15 @@ public class PushBack {
     public void setP(double pos) {
         p1.setPosition(pos);
         p2.setPosition(pos);
+    }
+
+
+    public void turnOnManual() {
+        isManual = true;
+    }
+
+    public void turnOffManual() {
+        isManual = false;
     }
 
     public void open_pb() {
