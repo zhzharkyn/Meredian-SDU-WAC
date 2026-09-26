@@ -60,8 +60,7 @@ public class DennyBetaAuto extends OpMode {
                         follow(f, paths.path2()),
                         follow(f, paths.path3()),
                         r.shootCommand(),
-
-                        r.drive.turnToCommand(Math.toRadians(-65)),
+                        follow(f, paths.path3_1()),
 
                         follow(f, paths.path4()),
                         r.intake.in(),
